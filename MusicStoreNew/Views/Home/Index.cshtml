@@ -1,0 +1,148 @@
+﻿
+@{ ViewBag.Title = "Home Page";
+                ViewBag.CoverImage = "~/Content/Images/music-6.jpg"; }
+
+@section hero {
+    <div class="cover-hero d-flex align-items-center text-center text-white">
+        <div class="container px-3">
+            <h1>The Music Store</h1>
+            <p class="lead mx-auto" style="max-width: 40em;">
+                Music is more than just something you listen to. It's the soundtracks
+                to your memories, the lyrics that put your feelings into words, and
+                the albums you keep coming back to. Discover music worth listening to.
+            </p>
+            <a href="@Url.Action("Index", "Album")" class="btn btn-lg btn-light">
+                Explore Albums
+            </a>
+        </div>
+    </div>
+
+
+}
+
+<div class="container">
+
+    <div class="text-center">
+        <h2>Explore Music</h2>
+        <p>From unforgettable classics to modern favourites, find the albums that deserve a place in your collection.</p>
+        <br />
+        <br />
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7">
+            <h2 class="featurette-heading">
+                Currents<span class="text-muted"> by Tame Impala</span>
+            </h2>
+            <p class="lead">
+                A psychedelic journey through love, change, and self-discovery.
+                With dreamy synths, layered production, and infectious rhythms,
+                Currents captures the feeling of moving forward while looking
+                back. An album that sounds just as good on a quiet evening as
+                it does through a pair of headphones on a long drive.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Currents by Tame Impala album cover"
+                 src="~/Content/Images/album-3.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading">
+                Open Arms<span class="text-muted"> by SZA</span>
+            </h2>
+            <p class="lead">
+                A heartfelt exploration of vulnerability, love, and emotional
+                uncertainty. SZA blends soulful vocals with intimate songwriting
+                to create a track that feels personal and honest. Open Arms
+                captures the complicated side of relationships and the desire
+                to hold on, even when things aren't perfect.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Open Arms by SZA"
+                 src="~/Content/Images/album-4.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7">
+            <h2 class="featurette-heading">
+                You Seem Pretty Sad...<span class="text-muted"> by Olivia Rodrigo</span>
+            </h2>
+            <p class="lead">
+                Honest, emotional, and full of the raw energy that makes Olivia
+                Rodrigo's music so relatable. Her songwriting explores heartbreak,
+                growing up, and the uncertainty that comes with figuring yourself
+                out. It's the kind of music that makes you feel understood,
+                especially on the days when words are difficult to find.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Olivia Rodrigo album cover"
+                 src="~/Content/Images/album-5.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading">
+                Flower Boy<span class="text-muted"> by Tyler, The Creator</span>
+            </h2>
+            <p class="lead">
+                A colourful mix of hip-hop, jazz, and alternative sounds,
+                Flower Boy explores loneliness, identity, and the search for
+                connection. Tyler combines thoughtful lyrics with rich
+                instrumentation and carefully crafted production, creating
+                an album that feels both experimental and deeply personal.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Flower Boy by Tyler, The Creator album cover"
+                 src="~/Content/Images/album-2.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7">
+            <h2 class="featurette-heading">
+                Blonde<span class="text-muted"> by Frank Ocean</span>
+            </h2>
+            <p class="lead">
+                An introspective album built around nostalgia, relationships,
+                and the passage of time. Frank Ocean uses unconventional
+                arrangements, atmospheric production, and expressive vocals
+                to create something that feels almost like a collection of
+                memories. Blonde is an album that reveals something new with
+                every listen.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Blonde by Frank Ocean album cover"
+                 src="~/Content/Images/album-1.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+    <div class="row featurette d-flex justify-content-center align-items-center">
+        <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading">
+                Fine Line<span class="text-muted"> by Harry Styles</span>
+            </h2>
+            <p class="lead">
+                Blending pop, rock, and soft psychedelic influences, Fine Line
+                moves between upbeat melodies and quieter, more reflective
+                moments. Harry Styles explores love, loss, and personal growth
+                through expressive vocals and vibrant arrangements. It's an
+                album full of contrasts, balancing carefree energy with
+                emotional depth.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img class="featurette-image img-fluid mx-auto" alt="Fine Line by Harry Styles album cover"
+                 src="~/Content/Images/album-7.jpg" style="width: 500px; height: 500px;">
+        </div>
+    </div>
+
+</div>

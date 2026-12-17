@@ -1,0 +1,97 @@
+﻿@model MusicStoreNew.Models.AlbumModel
+@using MusicStoreNew.Common
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<table class="table table-striped table-hover table-bordered mt-4 shadow-sm">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th style="width:120px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody class="text-center align-middle">
+        @if (Model.ListOfAlbums != null && Model.ListOfAlbums.Count > 0)
+        {
+            foreach (var item in Model.ListOfAlbums)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.GenreName</td>
+                    <td>@Utility.GetDisplayTextForDecimal(item.Price)</td>
+
+                    <td>
+                        <button class="btn btn-sm btn-primary me-2" onclick="editAlbum(@item.AlbumId)">
+                            <i class="fa fa-pencil-alt"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-danger" onclick="deleteAlbum(@item.AlbumId)">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No Records Found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<div class="pager d-flex justify-content-end mt-3">
+    @Utility.NumericPager(Html, "javascript:loadAlbums({0})", Model.TotalRecords, Model.PageIndex, 5)
+</div>
+
+<script>
+    function editAlbum(id) {
+        $.ajax({
+            type: 'GET',
+            url: '/Album/AddEditAlbum',
+            data: { albumId: id },
+            success: function (response) {
+
+                openAlbumModal(response);
+
+                
+            },
+            error: function () {
+                alert("Error!! Unable to edit album data.");
+            }
+        });
+    }
+    function deleteAlbum(id) {
+        debugger
+        if (!confirm("Are you sure you want to delete this album?")) {
+            return;   // user clicked Cancel
+        }
+        $.ajax({
+            type: 'POST',
+            url: '/Album/DeleteAlbum',
+            data: { albumId: id },
+            success: function (response) {
+                if (response.status == "Succeeded") {
+                    alert("Album Deleted Successfully!");
+                    loadAlbums(currentPage);
+                } else {
+                    alert(response.message || "Unable to delete album.");
+                }
+            },
+            error: function () {
+                alert("Error!! Unable to delete album data.")
+            }
+
+        })
+    }
+</script>
+
+

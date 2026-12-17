@@ -1,0 +1,183 @@
+﻿@using MusicStoreNew.Common
+@{
+    ViewBag.Title = "Index";
+    ViewBag.CoverImage = "~/Content/Images/music-6.jpg";
+}
+
+
+
+
+<div class="album-search">
+    <div class="album-search-panel">
+
+        <form id="AlbumForm">
+
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                <input type="text"
+                       name="GenreName"
+                       id="genre"
+                       class="form-control"
+                       placeholder="Genre Name"
+                       style="width: 200px;" />
+
+                <input type="text"
+                       name="Title"
+                       id="title"
+                       class="form-control"
+                       placeholder="Title"
+                       style="width: 200px;" />
+
+                <input type="text"
+                       name="Price"
+                       id="price"
+                       class="form-control"
+                       placeholder="Price"
+                       style="width: 150px;" />
+
+                <div class="d-flex gap-2">
+
+                    <button type="button"
+                            id="btnSearch"
+                            class="btn btn-outline-light px-4">
+                        Search
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary px-4"
+                            onclick="resetForm()">
+                        Reset
+                    </button>
+
+                    <button type="button"
+                            id="btnAdd"
+                            class="btn btn-outline-success px-4">
+                        Add
+                    </button>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<div id="albumResult"></div>
+
+
+
+@section Scripts{
+    <script>
+    let pageSize = @Utility.PageSize;
+    let currentPage = 1;
+
+     $(document).ready(function () {
+
+         const params = new URLSearchParams(window.location.search);
+         const searchTerm = params.get('search') || '';
+
+         $('#title').val(searchTerm);
+        loadAlbums(1);
+    });
+
+
+
+    function loadAlbums(page) {
+        currentPage = page;
+        var formData = $('#AlbumForm').serialize();
+        formData += "&PageIndex=" + currentPage;
+        formData += "&PageSize=" + pageSize;
+
+        $.ajax({
+            type: 'POST',
+            url: '/Album/SearchAlbum',
+            data: formData,
+            success: function (response) {
+                $('#albumResult').html(response);
+            },
+            error: function () {
+                alert('Error!! Please Check Again.');
+            }
+        });
+    }
+
+    $('#btnSearch').click(function () {
+        loadAlbums(1);
+    });
+
+        $('#btnAdd').click(function () {
+
+            $.ajax({
+                type: 'GET',
+                url: '/Album/AddEditAlbum',
+                data: { albumId: 0 },
+                success: function (response) {
+
+                    openAlbumModal(response);
+                },
+
+                error: function () {
+                    alert("Unable to load form.");
+                }
+            });
+
+        });
+
+
+        $(document).on('click', '#btnSaveAlbum', function () {
+
+            var formData = $('#AddAlbumForm').serialize();
+
+            $.ajax({
+                type: "POST",
+                url: "/Album/SaveAlbum",
+                data: formData,
+                success: function (response) {
+                    if (response.status == "Succeeded") {
+                        alert("Album Saved Successfully!");
+                        const modalElement = document.getElementById('albumModal');
+                        const modal = bootstrap.Modal.getInstance(modalElement);
+                        if (modal) {
+                            modal.hide();
+                        }
+
+                        loadAlbums(currentPage);
+
+                    }
+                    else {
+                        alert(response.message || "Unable to save album.");
+                    }
+                },
+
+                error: function () {
+                    alert("Error!! Unable to save album data.");
+                }
+            });
+
+        });
+
+
+        function resetForm() {
+            $('#AlbumForm')[0].reset();
+            currentPage = 1;
+            loadAlbums(1);
+        }
+
+
+        function openAlbumModal(response) {
+
+            const modalElement = document.getElementById('albumModal');
+
+            // Insert the returned partial view
+            modalElement.innerHTML = response;
+
+            // Initialize Bootstrap 5 modal
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+            modal.show();
+        }
+
+    </script>
+}
+

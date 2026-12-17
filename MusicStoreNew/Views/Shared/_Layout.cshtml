@@ -1,0 +1,164 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - Music Store</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          crossorigin="anonymous">
+
+    @Styles.Render("~/Content/Site.css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+
+@functions { string Active(string controller, string action = null)
+            {
+                string currentController = ViewContext.RouteData.GetRequiredString("controller");
+                string currentAction = ViewContext.RouteData.GetRequiredString("action");
+
+                bool sameController = currentController.Equals(
+                    controller, StringComparison.OrdinalIgnoreCase);
+
+                bool sameAction = action == null ||
+                    currentAction.Equals(action, StringComparison.OrdinalIgnoreCase);
+
+                return (sameController && sameAction) ? " active" : "";
+            } }
+
+@{ string cover = ViewBag.CoverImage as string;
+                bool hasCover = !string.IsNullOrEmpty(cover); }
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Main Page Background Wrapper -->
+    <div class="page-wrap @(hasCover ? "has-cover" : "")"
+         style="@(hasCover ? "background-image: url(" + Url.Content(cover) + ")" : "")">
+
+        <!-- HEADER / NAVBAR -->
+        <header>
+            <div class="container d-flex flex-wrap justify-content-between align-items-center py-3">
+
+                @Html.ActionLink("Music Store", "Index", "Album",
+                         new { area = "" },
+                         new { @class = "text-white text-decoration-none fs-4 fw-semibold" })
+
+                <nav class="nav nav-masthead align-items-center navbar-dark">
+
+                    @Html.ActionLink("Home", "Index", "Home", null,
+                             new { @class = "nav-link" + Active("Home", "Index") })
+
+                    @Html.ActionLink("Albums", "Index", "Album", null,
+                             new { @class = "nav-link" + Active("Album", null) })
+
+                    @Html.ActionLink("About", "About", "Home", null,
+                             new { @class = "nav-link" + Active("Home", "About") })
+
+                    @Html.ActionLink("Contact", "Contact", "Home", null,
+                             new { @class = "nav-link" + Active("Home", "Contact") })
+
+
+                    <!-- Navbar Search -->
+                    <form class="navbar-search"
+                          action="@Url.Action("Index", "Album")"
+                          method="get">
+
+                        <input type="search"
+                               name="search"
+                               placeholder="Search"
+                               aria-label="Search albums"
+                               autocomplete="off" />
+
+                        <button type="submit" aria-label="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="23"
+                                 height="23"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 stroke-width="2"
+                                 viewBox="0 0 24 24">
+                                <circle cx="10.5" cy="10.5" r="7.5"></circle>
+                                <path d="M21 21l-5.2-5.2"></path>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <a class="nav-link" href="#">Login</a>
+
+                    <a class="btn btn-sm btn-outline-light" href="#">
+                        Create account
+                    </a>
+
+                </nav>
+            </div>
+        </header>
+
+
+        <!-- MAIN -->
+        <main class="flex-grow-1 d-flex flex-column">
+
+            @if (IsSectionDefined("hero"))
+            {
+@RenderSection("hero", required: false)
+                @RenderBody() }
+                            else
+                            {
+                <div class="container py-4">
+                    @RenderBody()
+                </div>            }
+
+        </main>
+
+
+        <!-- footer -->
+        <footer class="text-white-50 text-center py-3">
+            <p class="mb-0">
+                &copy; @DateTime.Now.Year - Music Store
+            </p>
+        </footer>
+
+    </div>
+    <!-- end of page wrap -->
+
+    <!--global modal outside page wrap-->
+    <div class="modal fade" id="albumModal" tabindex="-1" aria-hidden="true"></div>
+
+    <!-- JAVASCRIPT -->
+    @Scripts.Render("~/bundles/jquery")
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+
+    <!-- BACKGROUND SCROLL TRANSITION -->
+    <script>
+        window.addEventListener("scroll", function () {
+
+            const page = document.querySelector(".page-wrap.has-cover");
+
+            if (!page) return;
+
+            const scrollPosition = window.scrollY;
+            const screenHeight = window.innerHeight;
+
+            const start = screenHeight;
+            const end = screenHeight * 2;
+
+            let progress = (scrollPosition - start) / (end - start);
+
+            progress = Math.max(0, Math.min(1, progress));
+
+            page.style.setProperty("--next-bg-opacity", progress);
+
+        });
+    </script>
+
+</body>
+</html>

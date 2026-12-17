@@ -1,0 +1,11 @@
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\MusicStoreNewCore.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\MusicStoreNewCore.pdb
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\ApplicationCore.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\Newtonsoft.Json.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\obj\Debug\MusicStoreNewCore.csproj.AssemblyReference.cache
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\obj\Debug\MusicStoreNewCore.csproj.CoreCompileInputs.cache
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\obj\Debug\MusicStoreNewCore.csproj.CopyComplete
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\obj\Debug\MusicStoreNewCore.dll
+C:\Users\Dima\Desktop\MVC\MusicStoreNewCore\obj\Debug\MusicStoreNewCore.pdb

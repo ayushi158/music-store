@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37530.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusicStoreNew", "MusicStoreNew.csproj", "{15A10DFF-4F5A-45C3-A191-726DF19FACFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusicStoreNewCore", "..\MusicStoreNewCore\MusicStoreNewCore.csproj", "{736201F5-EC55-4035-B502-601C29913A3E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{15A10DFF-4F5A-45C3-A191-726DF19FACFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15A10DFF-4F5A-45C3-A191-726DF19FACFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15A10DFF-4F5A-45C3-A191-726DF19FACFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15A10DFF-4F5A-45C3-A191-726DF19FACFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{736201F5-EC55-4035-B502-601C29913A3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{736201F5-EC55-4035-B502-601C29913A3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{736201F5-EC55-4035-B502-601C29913A3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{736201F5-EC55-4035-B502-601C29913A3E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {84B2D85C-0E9D-4F7B-9D86-BD54F24512D8}
+	EndGlobalSection
+EndGlobal
